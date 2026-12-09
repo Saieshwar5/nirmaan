@@ -3,6 +3,7 @@ import { ArrowRight, Check, Lock, Play, Plus, QrCode, Sparkles, Unlock } from "l
 import { useState } from "react";
 import { DEFAULT_AGENTS, presetLabel, type StudioState, type UiDecisionCard, type UiProduct } from "../../api/client.js";
 import { AgentAvatar } from "../../components/AgentAvatar.js";
+import cooktopRenderUrl from "../../assets/cooktop-render.jpg";
 
 interface WorkPageProps {
   state: StudioState;
@@ -309,9 +310,9 @@ export function WorkPage(props: WorkPageProps) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16 }}>
               <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
                 <img
-                  src="./cooktop-render.jpg"
+                  src={cooktopRenderUrl}
                   alt={selectedProduct.name}
-                  style={{ width: 52, height: 52, borderRadius: 10, objectFit: "cover", border: "1px solid var(--border)" }}
+                  style={{ width: 52, height: 52, borderRadius: 10, objectFit: "cover", border: "1px solid var(--border)", background: "#ffffff" }}
                 />
                 <div>
                   <h1 style={{ margin: 0, fontSize: 21 }}>{selectedProduct.name}</h1>

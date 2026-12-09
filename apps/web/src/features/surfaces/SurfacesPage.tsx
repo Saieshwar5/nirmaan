@@ -1,5 +1,6 @@
 import { ExternalLink, Eye, Lock, Unlock } from "lucide-react";
 import { useState } from "react";
+import cooktopRenderUrl from "../../assets/cooktop-render.jpg";
 
 export type SurfaceTab = "cad_studio" | "drawing" | "board" | "imaging_studio";
 
@@ -247,7 +248,7 @@ RESULT = body.part`}
                 }}
               >
                 <img
-                  src="./cooktop-render.jpg"
+                  src={cooktopRenderUrl}
                   alt="Compact Induction Cooktop studio render"
                   style={{ width: marketPreview === "aplus" ? 210 : 230, height: marketPreview === "aplus" ? 210 : 230, objectFit: "contain" }}
                 />
