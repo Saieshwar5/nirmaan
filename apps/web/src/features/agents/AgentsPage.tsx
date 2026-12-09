@@ -48,13 +48,13 @@ export function AgentsPage(props: AgentsPageProps) {
 
   return (
     <div className="nrm-split">
-      <aside className="nrm-sidebar" style={{ width: 266 }}>
+      <aside className="nrm-sidebar" style={{ width: 232 }}>
         <div style={{ padding: "0 8px 10px", display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
           <strong style={{ fontSize: 15 }}>Agents</strong>
-          <span className="nrm-kicker">12 · 5 Divisions</span>
+          <span className="nrm-kicker">12 · 5 Div</span>
         </div>
         {DIVISIONS.map((div) => (
-          <div key={div} style={{ marginBottom: 12 }}>
+          <div key={div} style={{ marginBottom: 10 }}>
             <div className="nrm-kicker" style={{ margin: "10px 8px 4px" }}>{DIVISION_LABELS[div]}</div>
             {DEFAULT_AGENTS.filter((a) => a.division === div).map((a) => (
               <button
@@ -62,15 +62,15 @@ export function AgentsPage(props: AgentsPageProps) {
                 className={`nrm-nav-row ${a.id === agent.id ? "active" : ""}`}
                 onClick={() => props.onSelectAgent(a.id)}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 9, minWidth: 0 }}>
-                  <AgentAvatar agent={a} size={26} />
+                <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+                  <AgentAvatar agent={a} size={24} />
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: 13.5, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{a.name}</div>
-                    <div style={{ fontSize: 11.5, color: "var(--muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{a.role}</div>
+                    <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{a.name}</div>
+                    <div style={{ fontSize: 11, color: "var(--muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{a.role}</div>
                   </div>
                 </div>
                 {a.activationRule !== "always" ? (
-                  <span className="nrm-pill">Standby</span>
+                  <span className="nrm-pill">₹0</span>
                 ) : (
                   <span className="nrm-dot working" />
                 )}
@@ -80,9 +80,9 @@ export function AgentsPage(props: AgentsPageProps) {
         ))}
       </aside>
 
-      <div style={{ flex: 1, display: "grid", gridTemplateColumns: "46% 54%", minHeight: 0 }}>
+      <div style={{ flex: 1, minWidth: 0, display: "grid", gridTemplateColumns: "minmax(0, 44%) minmax(0, 56%)", minHeight: 0 }}>
         {/* Left Pane: Async Tasks, Timeline & Always-Open Guidance */}
-        <section style={{ borderRight: "1px solid var(--border)", display: "flex", flexDirection: "column", minHeight: 0, padding: "20px 22px" }}>
+        <section style={{ minWidth: 0, borderRight: "1px solid var(--border)", display: "flex", flexDirection: "column", minHeight: 0, padding: "18px 20px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 14 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 11, minWidth: 0 }}>
               <AgentAvatar agent={agent} size={36} />
@@ -199,7 +199,7 @@ export function AgentsPage(props: AgentsPageProps) {
         </section>
 
         {/* Right Pane: Realistic Embedded Browser Frame */}
-        <section style={{ display: "flex", flexDirection: "column", minHeight: 0, padding: 14, background: "var(--soft)", gap: 10 }}>
+        <section style={{ minWidth: 0, display: "flex", flexDirection: "column", minHeight: 0, padding: 14, background: "var(--soft)", gap: 10 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <div style={{ display: "flex", gap: 2 }}>
               <button className="nrm-btn nrm-btn-sm nrm-btn-ghost" aria-label="Back"><ArrowLeft size={14} /></button>
