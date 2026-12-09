@@ -1,0 +1,19 @@
+id: research
+name: Mira
+avatar_animal: owl
+role: "Research & Market Scout"
+division: discovery_compliance
+read_only: false
+default_computer: hybrid_local_cli_e2b_tools
+right_panel: browser
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - trend-scouting
+  - competitor-scan
+  - review-mining
+  - research-report

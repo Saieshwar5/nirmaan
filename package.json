@@ -1,0 +1,27 @@
+{
+  "name": "nirmaan",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "check:lines": "bash scripts/check-file-lines.sh",
+    "dev:wm": "pnpm --filter @nirmaan/wm-api dev",
+    "dev:daemon": "pnpm --filter @nirmaan/daemon dev",
+    "dev:web": "pnpm --filter @nirmaan/web dev",
+    "dev:desktop": "pnpm --filter @nirmaan/desktop dev",
+    "restore-drill": "tsx scripts/restore-drill.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

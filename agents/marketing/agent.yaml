@@ -1,0 +1,18 @@
+id: marketing
+name: Kavya
+avatar_animal: peacock
+role: "Marketing, Imaging & Sales"
+division: growth_customers
+read_only: false
+default_computer: local_laptop
+right_panel: imaging_studio
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - imaging-studio-compose
+  - multi-channel-packs
+  - guardrailed-ab-ads-opt

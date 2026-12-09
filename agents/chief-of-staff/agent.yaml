@@ -1,0 +1,18 @@
+id: chief_of_staff
+name: Aarav
+avatar_animal: eagle
+role: "Chief of Staff & Stall Monitor"
+division: executive
+read_only: true
+default_computer: e2b_desktop
+right_panel: pulse_radar
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - executive-digest
+  - stall-synthesis
+  - directive-to-charter

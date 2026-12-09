@@ -1,0 +1,18 @@
+id: procurement
+name: Arjun
+avatar_animal: fox
+role: "Procurement & Sourcing"
+division: supply_chain_finance
+read_only: false
+default_computer: local_laptop
+right_panel: quote_browser
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - supplier-discovery
+  - rfq-drafting
+  - quote-parsing

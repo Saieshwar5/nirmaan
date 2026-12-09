@@ -1,0 +1,18 @@
+id: launch_support
+name: Tara
+avatar_animal: dolphin
+role: "Launch, Support & v2 Insights"
+division: growth_customers
+read_only: false
+default_computer: e2b_desktop
+right_panel: feedback_ops
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - faq-tracking-responder
+  - review-return-clustering
+  - v2-product-proposal

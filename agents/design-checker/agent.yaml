@@ -1,0 +1,18 @@
+id: design_checker
+name: Neel
+avatar_animal: hawk
+role: "Design & Engineering Checker"
+division: product_engineering
+read_only: true
+default_computer: e2b_desktop
+right_panel: check_report
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - manufacturability-check
+  - spec-compliance-check
+  - cost-ceiling-check
