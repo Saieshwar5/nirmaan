@@ -1,0 +1,18 @@
+id: compliance
+name: Rohan
+avatar_animal: tortoise
+role: "Compliance, Standards & IP"
+division: discovery_compliance
+read_only: false
+default_computer: e2b_desktop
+right_panel: compliance_table
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - patent-fto-scan
+  - india-bis-fssai-wpc
+  - legal-metrology-audit

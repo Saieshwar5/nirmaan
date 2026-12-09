@@ -1,0 +1,18 @@
+id: logistics
+name: Vikram
+avatar_animal: crane
+role: "Logistics, Inventory & Batch QC"
+division: supply_chain_finance
+read_only: false
+default_computer: e2b_desktop
+right_panel: logistics_board
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - pre-shipment-qc
+  - stock-velocity-reorder
+  - freight-customs-track

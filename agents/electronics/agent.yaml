@@ -1,0 +1,18 @@
+id: electronics
+name: Kiran
+avatar_animal: firefly
+role: "Electronics, PCB & Firmware"
+division: product_engineering
+read_only: false
+default_computer: local_laptop
+right_panel: cad_studio
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - kicad-schematic-pcb
+  - erc-drc-verification
+  - pcb-3d-step-export

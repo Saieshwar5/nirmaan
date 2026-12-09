@@ -1,0 +1,13 @@
+packages:
+  - "packages/*"
+  - "packages/mcp-servers/*"
+  - "apps/*"
+
+onlyBuiltDependencies:
+  - esbuild
+  - better-sqlite3
+  - electron
+  - sharp
+  - workerd
+
+strictDepBuilds: false

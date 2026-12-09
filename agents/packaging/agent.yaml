@@ -1,0 +1,18 @@
+id: packaging
+name: Maya
+avatar_animal: weaverbird
+role: "Packaging & Print Design"
+division: product_engineering
+read_only: false
+default_computer: local_laptop
+right_panel: drawing_print
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - parametric-box-dieline
+  - india-mrp-barcode-pack
+  - unboxing-manual-typst

@@ -1,0 +1,18 @@
+id: finance
+name: Lakshmi
+avatar_animal: elephant
+role: "Finance & GST Ledger"
+division: supply_chain_finance
+read_only: false
+default_computer: e2b_desktop
+right_panel: cost_sheet
+harness_priority:
+  - claude_code
+  - codex
+  - gemini_cli
+  - agy
+  - opencode_api
+skills:
+  - landed-cost-model
+  - india-gst-hsn
+  - gst-ca-ledger
