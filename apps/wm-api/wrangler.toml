@@ -1,0 +1,23 @@
+name = "nirmaan-wm-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nirmaan-wm"
+database_id = "REPLACE_WITH_CLOUDFLARE_D1_ID"
+
+[[r2_buckets]]
+binding = "ARTIFACTS_BUCKET"
+bucket_name = "nirmaan-artifacts"
+
+[[r2_buckets]]
+binding = "BACKUP_BUCKET"
+bucket_name = "nirmaan-backups"
+
+[triggers]
+# Every 15 min: Cloud Orchestrator (schedules, stall watchdog, compute cap);
+# 02:30 UTC (08:00 IST) & 14:30 UTC (20:00 IST): Executive Digest;
+# 21:00 UTC: Nightly DB export to BACKUP_BUCKET.
+crons = ["*/15 * * * *", "30 2,14 * * *", "0 21 * * *"]
