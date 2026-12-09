@@ -1,7 +1,8 @@
 import { DIVISION_LABELS, type AgentDefinition, type AgentId, type DivisionId } from "@nirmaan/shared";
-import { Hand, Play, RefreshCw, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowRight, Hand, Lock, Play, RefreshCw, RotateCw, Terminal } from "lucide-react";
 import { useState } from "react";
 import { DEFAULT_AGENTS } from "../../api/client.js";
+import { AgentAvatar } from "../../components/AgentAvatar.js";
 
 interface AgentsPageProps {
   selectedAgentId: AgentId;
@@ -16,14 +17,21 @@ const DIVISIONS: DivisionId[] = [
   "growth_customers",
 ];
 
+const SAMPLE_COMPETITORS = [
+  { brand: "Prestige PIC 20", price: "₹1,849", rating: "4.2 ★", reviews: "41,200", complaint: "Loud cooling fan" },
+  { brand: "Philips HD4928/01", price: "₹2,899", rating: "4.4 ★", reviews: "28,900", complaint: "Short 1.1m cord" },
+  { brand: "Pigeon Cruise 1800W", price: "₹1,499", rating: "4.0 ★", reviews: "52,400", complaint: "Glass cracks near edge" },
+  { brand: "Havells Insta Cook", price: "₹2,590", rating: "4.3 ★", reviews: "9,140", complaint: "Touch buttons lag" },
+];
+
 export function AgentsPage(props: AgentsPageProps) {
   const [tab, setTab] = useState<"run" | "skills" | "tools" | "settings">("run");
   const [liveInspector, setLiveInspector] = useState(false);
   const [founderControlling, setFounderControlling] = useState(false);
   const [guidance, setGuidance] = useState("");
-  const [asyncTasks, setAsyncTasks] = useState<Array<{ id: string; title: string; status: string; harness: string }>>([
-    { id: "tsk_1", title: "Scan 20 Amazon.in & Flipkart competitors", status: "running · 65%", harness: "claude_code" },
-    { id: "tsk_2", title: "Verify BIS IS 302-2-6 certification cost", status: "running · 30%", harness: "codex" },
+  const [asyncTasks, setAsyncTasks] = useState<Array<{ id: string; title: string; pct: number; harness: string }>>([
+    { id: "tsk_1", title: "Scan 20 Amazon.in & Flipkart induction cooktops", pct: 65, harness: "claude_code" },
+    { id: "tsk_2", title: "Verify BIS IS 302-2-6 lab testing timeline & fee", pct: 32, harness: "codex" },
   ]);
 
   const agent: AgentDefinition =
@@ -32,7 +40,7 @@ export function AgentsPage(props: AgentsPageProps) {
   const handleSendGuidance = () => {
     if (!guidance.trim()) return;
     setAsyncTasks((prev) => [
-      { id: `tsk_${Date.now()}`, title: guidance.trim(), status: "running · 5%", harness: agent.harnessChain[0]?.harness ?? "claude_code" },
+      { id: `tsk_${Date.now()}`, title: guidance.trim(), pct: 8, harness: agent.harnessChain[0]?.harness ?? "claude_code" },
       ...prev,
     ]);
     setGuidance("");
@@ -40,33 +48,29 @@ export function AgentsPage(props: AgentsPageProps) {
 
   return (
     <div className="nrm-split">
-      <aside className="nrm-sidebar" style={{ width: 270 }}>
-        <strong style={{ display: "block", marginBottom: 10, fontSize: 15 }}>12 Agents · 5 Divisions</strong>
+      <aside className="nrm-sidebar" style={{ width: 266 }}>
+        <div style={{ padding: "0 8px 10px", display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+          <strong style={{ fontSize: 15 }}>Agents</strong>
+          <span className="nrm-kicker">12 · 5 Divisions</span>
+        </div>
         {DIVISIONS.map((div) => (
           <div key={div} style={{ marginBottom: 12 }}>
-            <div style={{ fontSize: 11, color: "var(--muted)", textTransform: "uppercase", margin: "6px 6px 4px" }}>
-              {DIVISION_LABELS[div]}
-            </div>
+            <div className="nrm-kicker" style={{ margin: "10px 8px 4px" }}>{DIVISION_LABELS[div]}</div>
             {DEFAULT_AGENTS.filter((a) => a.division === div).map((a) => (
               <button
                 key={a.id}
-                className="nrm-row"
-                style={{
-                  width: "100%",
-                  border: "none",
-                  borderRadius: 8,
-                  background: a.id === agent.id ? "var(--selection)" : "transparent",
-                  cursor: "pointer",
-                  textAlign: "left",
-                }}
+                className={`nrm-nav-row ${a.id === agent.id ? "active" : ""}`}
                 onClick={() => props.onSelectAgent(a.id)}
               >
-                <div>
-                  <div style={{ fontWeight: 500 }}>{a.name} <span style={{ color: "var(--muted)", fontSize: 12 }}>({a.avatarAnimal})</span></div>
-                  <div style={{ fontSize: 11, color: "var(--muted)" }}>{a.role}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 9, minWidth: 0 }}>
+                  <AgentAvatar agent={a} size={26} />
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: 13.5, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{a.name}</div>
+                    <div style={{ fontSize: 11.5, color: "var(--muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{a.role}</div>
+                  </div>
                 </div>
                 {a.activationRule !== "always" ? (
-                  <span className="nrm-pill">Standby ₹0</span>
+                  <span className="nrm-pill">Standby</span>
                 ) : (
                   <span className="nrm-dot working" />
                 )}
@@ -76,67 +80,80 @@ export function AgentsPage(props: AgentsPageProps) {
         ))}
       </aside>
 
-      {/* Split Async Agent Workspace: Left Timeline/Tasks/Guidance | Right Live Browser / Tool Surface */}
       <div style={{ flex: 1, display: "grid", gridTemplateColumns: "46% 54%", minHeight: 0 }}>
-        <section style={{ borderRight: "1px solid var(--border)", display: "flex", flexDirection: "column", minHeight: 0, padding: 18 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-            <div>
-              <h1 style={{ margin: 0, fontSize: 18 }}>
-                {agent.name} — {agent.role}
-              </h1>
-              <div style={{ fontSize: 12, color: "var(--muted)" }}>
-                Computer: <span className="mono">{agent.defaultComputer}</span> · Read-only: {agent.readOnly ? "yes" : "no"}
+        {/* Left Pane: Async Tasks, Timeline & Always-Open Guidance */}
+        <section style={{ borderRight: "1px solid var(--border)", display: "flex", flexDirection: "column", minHeight: 0, padding: "20px 22px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 11, minWidth: 0 }}>
+              <AgentAvatar agent={agent} size={36} />
+              <div style={{ minWidth: 0 }}>
+                <h1 style={{ margin: 0, fontSize: 17, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  {agent.name} · {agent.role}
+                </h1>
+                <div className="mono" style={{ fontSize: 11.5, color: "var(--muted)", marginTop: 2 }}>
+                  {agent.defaultComputer} · {agent.readOnly ? "read-only" : "read/write"}
+                </div>
               </div>
             </div>
-            <button className="nrm-btn" onClick={() => setLiveInspector((v) => !v)}>
-              <Terminal size={13} style={{ verticalAlign: "middle", marginRight: 4 }} />
-              {liveInspector ? "Milestones" : "Live Inspector"}
+            <button className="nrm-btn nrm-btn-sm" onClick={() => setLiveInspector((v) => !v)}>
+              <Terminal size={13} /> {liveInspector ? "Milestones" : "Inspector"}
             </button>
           </div>
 
           <div className="nrm-tabs">
-            {(["run", "skills", "tools", "settings"] as const).map((t) => (
-              <button key={t} className={`nrm-tab ${tab === t ? "active" : ""}`} onClick={() => setTab(t)}>
-                {t.toUpperCase()}
+            {([["run", "Run"], ["skills", "Skills"], ["tools", "Tools"], ["settings", "Settings"]] as const).map(([id, label]) => (
+              <button key={id} className={`nrm-tab ${tab === id ? "active" : ""}`} onClick={() => setTab(id)}>
+                {label}
               </button>
             ))}
           </div>
 
-          <div style={{ flex: 1, overflowY: "auto" }}>
+          <div style={{ flex: 1, overflowY: "auto", paddingRight: 2 }}>
             {tab === "run" ? (
-              <div style={{ display: "grid", gap: 10 }}>
-                <div className="nrm-panel">
-                  <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 6 }}>
-                    Human-Like Async Active Tasks ({asyncTasks.length} running concurrently — agent stays open for new requests)
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <div>
+                  <div className="nrm-kicker" style={{ marginBottom: 8 }}>
+                    Concurrent Background Tasks ({asyncTasks.length})
                   </div>
-                  {asyncTasks.map((t) => (
-                    <div key={t.id} className="nrm-row">
-                      <span>{t.title}</span>
-                      <span className="nrm-pill working mono">{t.status} · {t.harness}</span>
-                    </div>
-                  ))}
+                  <div style={{ borderTop: "1px solid var(--border)" }}>
+                    {asyncTasks.map((t) => (
+                      <div key={t.id} style={{ padding: "10px 2px", borderBottom: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: 6 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                          <span style={{ fontSize: 13, fontWeight: 500 }}>{t.title}</span>
+                          <span className="nrm-pill working mono">{t.pct}% · {t.harness}</span>
+                        </div>
+                        <div style={{ height: 3, borderRadius: 99, background: "var(--soft)", overflow: "hidden" }}>
+                          <div style={{ width: `${t.pct}%`, height: "100%", background: "var(--working)" }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
+
                 {liveInspector ? (
-                  <pre className="nrm-panel mono" style={{ fontSize: 12, overflowX: "auto", margin: 0 }}>
-{`[12:04:11] harness=claude_code mcp=web-search tool=exa.search ok=true
-[12:04:19] harness=claude_code mcp=browser tool=navigate url=amazon.in/s?k=cooktop
-[12:04:22] gateway=allowed capability=web.read wall=none`}
+                  <pre className="mono" style={{ margin: 0, padding: 12, borderRadius: 10, background: "#14171d", color: "#d5dae4", fontSize: 11.5, overflowX: "auto", lineHeight: 1.6 }}>
+{`12:04:11  harness=claude_code  mcp=web-search  tool=exa.search       ok=true
+12:04:19  harness=claude_code  mcp=browser     tool=navigate         amazon.in/s?k=cooktop
+12:04:22  gateway=allowed      cap=web.read    wall=none             0.4s`}
                   </pre>
                 ) : (
-                  <div className="nrm-panel" style={{ fontSize: 13, color: "var(--muted)" }}>
-                    ✓ Loaded Dossier + Locked Founder Constraints<br />
-                    ✓ Searched Amazon.in & Flipkart via Exa + Parallel<br />
-                    ◉ Extracting competitor specs & complaint clusters
+                  <div>
+                    <div className="nrm-kicker" style={{ marginBottom: 8 }}>Run Timeline</div>
+                    <div style={{ borderLeft: "1px solid var(--border-panel)", marginLeft: 6, paddingLeft: 14, display: "flex", flexDirection: "column", gap: 10, fontSize: 13 }}>
+                      <div><strong>Loaded Dossier & Founder Constraints</strong> <span style={{ color: "var(--muted)" }}>· 10:02</span></div>
+                      <div><strong>Queried Exa & Parallel across 22 listings</strong> <span style={{ color: "var(--muted)" }}>· 10:04</span></div>
+                      <div style={{ color: "var(--working)" }}><strong>Extracting specs, price bands & complaint clusters…</strong></div>
+                    </div>
                   </div>
                 )}
               </div>
             ) : null}
 
             {tab === "skills" ? (
-              <div className="nrm-panel">
+              <div>
                 {agent.skills.map((s) => (
                   <div key={s} className="nrm-row">
-                    <span className="mono">{s}/SKILL.md</span>
+                    <span className="mono" style={{ fontSize: 12.5 }}>{s}/SKILL.md</span>
                     <span className="nrm-pill success">enabled</span>
                   </div>
                 ))}
@@ -144,83 +161,103 @@ export function AgentsPage(props: AgentsPageProps) {
             ) : null}
 
             {tab === "tools" ? (
-              <div className="nrm-panel">
+              <div>
                 {Object.entries(agent.permissions).map(([cap, perm]) => (
                   <div key={cap} className="nrm-row">
-                    <span className="mono">{cap}</span>
-                    <span className={`nrm-pill ${perm === "allowed" ? "success" : perm === "ask" ? "warning" : "danger"}`}>
-                      {perm}
-                    </span>
+                    <span className="mono" style={{ fontSize: 12.5 }}>{cap}</span>
+                    <span className={`nrm-pill ${perm === "allowed" ? "success" : perm === "ask" ? "warning" : "danger"}`}>{perm}</span>
                   </div>
                 ))}
               </div>
             ) : null}
 
             {tab === "settings" ? (
-              <div className="nrm-panel" style={{ display: "grid", gap: 10 }}>
-                <div>
-                  <strong style={{ fontSize: 13 }}>Harness Fallback Priority Chain</strong>
-                  {agent.harnessChain.map((h, i) => (
-                    <div key={h.harness} className="nrm-row">
-                      <span className="mono">{i + 1}. {h.harness} ({h.model})</span>
-                      <span className="nrm-pill">{h.enabled ? "active" : "off"}</span>
-                    </div>
-                  ))}
-                </div>
+              <div>
+                <div className="nrm-kicker" style={{ marginBottom: 8 }}>Harness Auto-Fallback Priority</div>
+                {agent.harnessChain.map((h, i) => (
+                  <div key={h.harness} className="nrm-row">
+                    <span className="mono" style={{ fontSize: 12.5 }}>{i + 1}. {h.harness} · {h.model}</span>
+                    <span className="nrm-pill">enabled</span>
+                  </div>
+                ))}
               </div>
             ) : null}
           </div>
 
-          <div style={{ display: "flex", gap: 8, paddingTop: 12, borderTop: "1px solid var(--border)" }}>
+          <div style={{ display: "flex", gap: 8, paddingTop: 12, marginTop: 8, borderTop: "1px solid var(--border)" }}>
             <input
               className="nrm-input"
-              placeholder={`Ask ${agent.name} or spawn another concurrent background task...`}
+              placeholder={`Ask ${agent.name} or spawn another concurrent task…`}
               value={guidance}
               onChange={(e) => setGuidance(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSendGuidance()}
             />
-            <button className="nrm-btn nrm-btn-primary" onClick={handleSendGuidance}>
+            <button className="nrm-btn nrm-btn-primary" onClick={handleSendGuidance} aria-label="Send guidance">
               <Play size={14} />
             </button>
           </div>
         </section>
 
-        {/* Right Panel: Dual-Mode Live Browser (Electron WebContentsView OR E2B Desktop noVNC) */}
-        <section style={{ display: "flex", flexDirection: "column", minHeight: 0, padding: 14, background: "var(--soft)" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 10 }}>
-            <div className="nrm-input mono" style={{ flex: 1, fontSize: 12 }}>
-              {agent.defaultComputer === "local_laptop"
-                ? `Electron WebContentsView (persist:agent-${agent.id})`
-                : `E2B Desktop Live Stream (${agent.rightPanel})`}
+        {/* Right Pane: Realistic Embedded Browser Frame */}
+        <section style={{ display: "flex", flexDirection: "column", minHeight: 0, padding: 14, background: "var(--soft)", gap: 10 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ display: "flex", gap: 2 }}>
+              <button className="nrm-btn nrm-btn-sm nrm-btn-ghost" aria-label="Back"><ArrowLeft size={14} /></button>
+              <button className="nrm-btn nrm-btn-sm nrm-btn-ghost" aria-label="Forward"><ArrowRight size={14} /></button>
+              <button className="nrm-btn nrm-btn-sm nrm-btn-ghost" aria-label="Reload"><RotateCw size={13} /></button>
+            </div>
+            <div
+              className="mono"
+              style={{
+                flex: 1, minWidth: 0, padding: "6px 10px", borderRadius: 8, background: "var(--surface)",
+                border: "1px solid var(--border)", fontSize: 12, color: "var(--muted)",
+                display: "flex", alignItems: "center", gap: 6, overflow: "hidden", whiteSpace: "nowrap",
+              }}
+            >
+              <Lock size={11} />
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+                amazon.in/s?k=portable+induction+cooktop+1800w
+              </span>
             </div>
             <span className={`nrm-pill ${founderControlling ? "warning" : "working"}`}>
-              {founderControlling ? "You're controlling" : "Agent controlling"}
+              <span className={`nrm-dot ${founderControlling ? "warning" : "working"}`} />
+              {founderControlling ? "You" : "Agent"}
             </span>
-            <button className="nrm-btn nrm-btn-primary" onClick={() => setFounderControlling((v) => !v)}>
-              {founderControlling ? (
-                <><RefreshCw size={13} style={{ verticalAlign: "middle", marginRight: 4 }} /> Hand Back</>
-              ) : (
-                <><Hand size={13} style={{ verticalAlign: "middle", marginRight: 4 }} /> Take Over</>
-              )}
+            <button className="nrm-btn nrm-btn-sm nrm-btn-primary" onClick={() => setFounderControlling((v) => !v)}>
+              {founderControlling ? <><RefreshCw size={13} /> Hand Back</> : <><Hand size={13} /> Take Over</>}
             </button>
           </div>
-          <div
-            className="nrm-panel"
-            style={{
-              flex: 1,
-              display: "grid",
-              placeItems: "center",
-              textAlign: "center",
-              color: "var(--muted)",
-            }}
-          >
-            <div>
-              <strong style={{ color: "var(--text)", display: "block", marginBottom: 6 }}>
-                Live {agent.rightPanel.replace("_", " ")} viewport for {agent.name}
-              </strong>
-              <div style={{ fontSize: 13 }}>
-                Zero bot-detection evasion · Auto-pauses on CAPTCHA / login walls for your 1-click Take Over → Hand Back.
+
+          <div className="nrm-panel" style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14, overflowY: "auto" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, borderBottom: "1px solid var(--border)" }}>
+              <div>
+                <div className="nrm-kicker">Live Extracted Marketplace Capture ({agent.defaultComputer})</div>
+                <strong style={{ fontSize: 14 }}>Portable Induction Cooktop — Top Indian Listings</strong>
               </div>
+              <span className="nrm-pill success">Zero Evasion · Clean Session</span>
+            </div>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+              <thead>
+                <tr style={{ textAlign: "left", borderBottom: "1px solid var(--border)" }}>
+                  {["Competitor", "Price", "Rating", "Reviews", "Top Complaint"].map((h) => (
+                    <th key={h} className="nrm-kicker" style={{ padding: "6px 4px" }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {SAMPLE_COMPETITORS.map((c) => (
+                  <tr key={c.brand} style={{ borderBottom: "1px solid var(--border)" }}>
+                    <td style={{ padding: "9px 4px", fontWeight: 500 }}>{c.brand}</td>
+                    <td className="mono" style={{ padding: "9px 4px" }}>{c.price}</td>
+                    <td className="mono" style={{ padding: "9px 4px" }}>{c.rating}</td>
+                    <td className="mono" style={{ padding: "9px 4px", color: "var(--muted)" }}>{c.reviews}</td>
+                    <td style={{ padding: "9px 4px", color: "var(--text-secondary)" }}>{c.complaint}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div style={{ marginTop: "auto", padding: "10px 12px", borderRadius: 8, background: "var(--soft)", fontSize: 12, color: "var(--muted)" }}>
+              When {agent.name} encounters a CAPTCHA or login wall, the origin locks after 1 hit and pauses here — click <strong>Take Over</strong> above to solve it directly inside the live view.
             </div>
           </div>
         </section>

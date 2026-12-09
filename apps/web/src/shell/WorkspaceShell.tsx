@@ -2,7 +2,6 @@ import {
   Activity,
   Bot,
   Briefcase,
-  Command,
   Layers,
   PauseCircle,
   PlayCircle,
@@ -58,22 +57,23 @@ export function WorkspaceShell(props: WorkspaceShellProps) {
   );
 
   const navItems: Array<{ id: NavRoute; label: string; icon: ReactNode; badge?: number }> = [
-    { id: "work", label: "Work", icon: <Briefcase size={19} />, badge: props.workBadge },
-    { id: "agents", label: "Agents", icon: <Bot size={19} /> },
-    { id: "activity", label: "Activity", icon: <Activity size={19} />, badge: props.activityBadge },
-    { id: "surfaces", label: "Surfaces", icon: <Layers size={19} /> },
+    { id: "work", label: "Work", icon: <Briefcase size={18} strokeWidth={1.85} />, badge: props.workBadge },
+    { id: "agents", label: "Agents", icon: <Bot size={18} strokeWidth={1.85} /> },
+    { id: "activity", label: "Activity", icon: <Activity size={18} strokeWidth={1.85} />, badge: props.activityBadge },
+    { id: "surfaces", label: "Surfaces", icon: <Layers size={18} strokeWidth={1.85} /> },
   ];
 
   return (
     <div className="nrm-shell">
       <aside className="nrm-rail" aria-label="Primary navigation">
         <button
-          className="nrm-nav-btn"
-          title="Command Palette (Ctrl+K)"
+          className="nrm-brand-mark"
+          title="Nirmaan · Quick Search (Ctrl+K)"
           aria-label="Open Command Palette"
+          style={{ border: "none", cursor: "pointer" }}
           onClick={() => setPaletteOpen(true)}
         >
-          <Command size={18} />
+          N
         </button>
 
         <nav className="nrm-rail-nav">
@@ -92,6 +92,8 @@ export function WorkspaceShell(props: WorkspaceShellProps) {
           ))}
         </nav>
 
+        <div className="nrm-rail-divider" />
+
         <button
           className="nrm-nav-btn"
           title={props.globalPaused ? "Resume Company" : "Global Pause"}
@@ -99,7 +101,7 @@ export function WorkspaceShell(props: WorkspaceShellProps) {
           onClick={props.onToggleGlobalPause}
           style={{ color: props.globalPaused ? "var(--danger)" : "var(--muted)" }}
         >
-          {props.globalPaused ? <PlayCircle size={19} /> : <PauseCircle size={19} />}
+          {props.globalPaused ? <PlayCircle size={18} strokeWidth={1.85} /> : <PauseCircle size={18} strokeWidth={1.85} />}
         </button>
 
         <button
@@ -109,7 +111,7 @@ export function WorkspaceShell(props: WorkspaceShellProps) {
           aria-current={props.route === "settings" ? "page" : undefined}
           onClick={() => props.onNavigate("settings")}
         >
-          <Settings size={19} />
+          <Settings size={18} strokeWidth={1.85} />
         </button>
       </aside>
 
@@ -119,7 +121,7 @@ export function WorkspaceShell(props: WorkspaceShellProps) {
             <span>
               <strong>Global Pause active</strong> — all 12 autonomous agents and 24/7 schedules are halted.
             </span>
-            <button className="nrm-btn nrm-btn-primary" onClick={props.onToggleGlobalPause}>
+            <button className="nrm-btn nrm-btn-sm nrm-btn-primary" onClick={props.onToggleGlobalPause}>
               Resume Company
             </button>
           </div>
@@ -139,22 +141,22 @@ export function WorkspaceShell(props: WorkspaceShellProps) {
       {paletteOpen ? (
         <div className="nrm-modal-backdrop" onClick={() => setPaletteOpen(false)}>
           <div className="nrm-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Command Palette">
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
               <Search size={16} color="var(--muted)" />
               <input
                 autoFocus
                 className="nrm-input"
-                placeholder="Jump to product, agent, surface, or action... (Esc to close)"
+                placeholder="Jump to product, agent, surface, or action..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
+              <span className="nrm-pill mono">ESC</span>
             </div>
             <div style={{ maxHeight: 320, overflowY: "auto" }}>
               {filteredCommands.map((cmd) => (
                 <button
                   key={cmd.id}
-                  className="nrm-row"
-                  style={{ width: "100%", border: "none", background: "transparent", cursor: "pointer", textAlign: "left" }}
+                  className="nrm-nav-row"
                   onClick={() => {
                     cmd.run();
                     setPaletteOpen(false);
@@ -165,7 +167,7 @@ export function WorkspaceShell(props: WorkspaceShellProps) {
                 </button>
               ))}
               {filteredCommands.length === 0 ? (
-                <p style={{ color: "var(--muted)", padding: 12 }}>No matching commands.</p>
+                <p style={{ color: "var(--muted)", padding: 12, margin: 0 }}>No matching commands.</p>
               ) : null}
             </div>
           </div>
